@@ -103,11 +103,11 @@ export default function ScrollSequence() {
   }, [images, currentIndex]);
 
   return (
-    <div ref={containerRef} className="relative h-[500vh] w-full bg-primary z-0">
+    <div ref={containerRef} className="relative h-[180vh] w-full bg-primary z-0">
       <div className="sticky top-0 w-full h-screen overflow-hidden">
         {loading && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-primary z-50">
-                <div className="text-gold-accent font-serif text-3xl mb-8 animate-pulse text-center px-4">Loading Cinematic Experience</div>
+                <div className="text-gold-accent font-serif text-3xl mb-8 animate-pulse text-center px-4">Loading</div>
                 <div className="w-64 max-w-[80vw] h-1.5 bg-white/10 rounded-full overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-gold-accent to-gold-light transition-all duration-300 ease-out" style={{ width: `${progressVal}%` }} />
                 </div>
