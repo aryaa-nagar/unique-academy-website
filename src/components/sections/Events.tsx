@@ -1,6 +1,8 @@
 "use client";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Calendar, PartyPopper } from "lucide-react";
+import CalendarModal from "../ui/CalendarModal";
 
 const UPCOMING_EVENTS = [
   {
@@ -34,6 +36,8 @@ const UPCOMING_EVENTS = [
 ];
 
 export default function Events() {
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+
   return (
     <section className="py-32 bg-primary relative">
       <div className="max-w-7xl mx-auto px-6">
@@ -46,7 +50,10 @@ export default function Events() {
               Stay updated with our latest school activities, holidays, and student-led initiatives.
             </p>
           </div>
-          <button className="px-6 py-3 rounded-full border border-gold-accent text-gold-accent hover:bg-gold-accent hover:text-primary transition-colors flex items-center gap-2">
+          <button 
+            onClick={() => setIsCalendarOpen(true)}
+            className="px-6 py-3 rounded-full border border-gold-accent text-gold-accent hover:bg-gold-accent hover:text-primary transition-colors flex items-center gap-2"
+          >
             <Calendar className="w-4 h-4" />
             View Full Calendar
           </button>
@@ -78,6 +85,8 @@ export default function Events() {
           ))}
         </div>
       </div>
+      
+      <CalendarModal isOpen={isCalendarOpen} onClose={() => setIsCalendarOpen(false)} />
     </section>
   );
 }
